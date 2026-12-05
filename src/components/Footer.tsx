@@ -46,6 +46,7 @@ export function Footer() {
                   {link.label}
                 </Link>
               ))}
+              <a href="/founder/" className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit">Meet the founder</a>
             </nav>
           </div>
 

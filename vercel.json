@@ -1,13 +1,45 @@
 {
   "routes": [
-    { "src": "/api/(.*)", "dest": "/api/$1" },
-    { "src": "/(.*)", "has": [{ "type": "host", "value": "deli.buffalodealdepot.com" }], "dest": "/deli/$1", "continue": true },
-    { "src": "/pay$", "dest": "/pay/index.html" },
-    { "src": "/pay/$", "dest": "/pay/index.html" },
-    { "handle": "filesystem" },
-    { "src": "/(.*)", "dest": "/index.html" }
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/$1"
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "deli.buffalodealdepot.com"
+        }
+      ],
+      "dest": "/deli/$1",
+      "continue": true
+    },
+    {
+      "src": "/pay$",
+      "dest": "/pay/index.html"
+    },
+    {
+      "src": "/pay/$",
+      "dest": "/pay/index.html"
+    },
+    {
+      "src": "/founder/?$",
+      "dest": "/founder/index.html"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
   ],
   "functions": {
-    "api/img.ts": { "memory": 256, "maxDuration": 10 }
-  }
+    "api/img.ts": {
+      "memory": 256,
+      "maxDuration": 10
+    }
+  },
+  "installCommand": "npm install --onnxruntime-node-install-cuda=skip"
 }
