@@ -98,13 +98,7 @@ const About = () => {
               </motion.p>
               <motion.p variants={fadeUp} custom={3}>
                 He is the former president of Shark USA.{" "}
-                <a
-                  href="https://mohamedboukadida.com"
-                  className="text-primary font-semibold hover:text-foreground transition-colors"
-                >
-                  Meet the founder
-                </a>
-                .
+                <a href="https://mohamedboukadida.com" className="text-primary font-semibold hover:text-foreground transition-colors">Meet the founder</a>.
               </motion.p>
             </div>
           </motion.div>
