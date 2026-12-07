@@ -78,6 +78,39 @@ const About = () => {
         </div>
       </section>
 
+      {/* Founder */}
+      <section id="founder" className="py-20 relative">
+        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
+        <div className="container">
+          <motion.div
+            initial="hidden" whileInView="visible" viewport={{ once: true }}
+            className="max-w-3xl mx-auto rounded-2xl border border-border bg-card p-8 md:p-12"
+          >
+            <motion.span variants={fadeUp} custom={0} className="text-xs uppercase tracking-[0.25em] text-primary font-semibold block text-center">
+              The founder
+            </motion.span>
+            <motion.h2 variants={fadeUp} custom={1} className="text-2xl md:text-3xl font-black tracking-tight text-center mt-3 mb-8">
+              Meet <span className="text-gradient-orange">Moe</span>
+            </motion.h2>
+            <div className="space-y-5 text-muted-foreground leading-relaxed">
+              <motion.p variants={fadeUp} custom={2}>
+                Mohamed C. Boukadida — known as Moe in Buffalo — is a retailer and wholesaler who has worked in liquidation since 2001. He founded Crazy Moe's, the warehouse at 74 Houghton Ave, where he handles closeouts and open-box merchandise for Buffalo-area shoppers and wholesale buyers.
+              </motion.p>
+              <motion.p variants={fadeUp} custom={3}>
+                He is the former president of Shark USA.{" "}
+                <a
+                  href="https://mohamedboukadida.com"
+                  className="text-primary font-semibold hover:text-foreground transition-colors"
+                >
+                  Meet the founder
+                </a>
+                .
+              </motion.p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Values */}
       <section className="py-20 relative">
         <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
