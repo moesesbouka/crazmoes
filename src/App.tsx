@@ -20,6 +20,7 @@ const BulkPoster = lazy(() => import("./pages/BulkPoster"));
 const CrazyMoeCRMv2 = lazy(() => import("./pages/CrazyMoeCRMv2"));
 const PartnerDeal = lazy(() => import("./pages/PartnerDeal"));
 const ForChrissy = lazy(() => import("./pages/ForChrissy"));
+const FromTheFounder = lazy(() => import("./pages/FromTheFounder"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -47,6 +48,7 @@ const App = () => (
           <Route path="/partner-deal" element={<PartnerDeal />} />
           <Route path="/for-chrissy" element={<ForChrissy />} />
           <Route path="/for-chrissy.html" element={<ForChrissy />} />
+          <Route path="/from-the-founder" element={<FromTheFounder />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         </Suspense>
