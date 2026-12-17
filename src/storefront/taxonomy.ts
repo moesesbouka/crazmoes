@@ -163,7 +163,11 @@ const reviewed: Record<string,string> = {
   "17499": "home-improvement/fixtures",
   "17564": "electronics"
 };
-const rules = String.raw`furniture/living-room:tv media stand|tv entertaiment stands
+const rules = String.raw`furniture/mattresses:mattress(?:es)?|mattress topper
+outdoor-seasonal:birdfy|hummingbird feeder|bird feeder|seed feeder
+fitness:running watch|step counter
+tools-equipment:power station|jackery|pressure washer
+furniture/living-room:tv media stand|tv entertaiment stands
 electronics/projectors:projectors?
 electronics/monitors:gaming monitor|computer monitor|odyssey g70b
 home-improvement/cabinets:wall cabinet|base cabinet|medicine cab|shaker cabinet
@@ -246,7 +250,11 @@ export function classifyListing(listing: Pick<StorefrontListing,"title"|"categor
   const title = String(listing.title || "").replace(/[™®©]/g,"").replace(/[–—‐‑]/g,"-").replace(/\s+/g," ").trim();
   const explicit = String(listing.category || "").trim().toLowerCase();
   const fallback = STOREFRONT_DEPARTMENTS.find(d=>d.name.toLowerCase()===explicit || d.slug===explicit);
-  const route = reviewed[String(listing.id)] || (explicit === "audio" ? "electronics/audio" : rules.find(r=>r.pattern.test(title))?.route) || fallback?.slug || "other";
+  const inferred = rules.find(r=>r.pattern.test(title))?.route;
+  const departmentMatch = fallback && inferred?.split("/")[0] === fallback.slug;
+  const route = reviewed[String(listing.id)] ||
+    (explicit === "audio" ? "electronics/audio" : undefined) ||
+    (fallback && !departmentMatch ? fallback.slug : inferred) || "other";
   const [dept,sub] = route.split("/");
   const department = getDepartment(dept);
   return {department,subcategory:getSubcategory(department,sub)};
