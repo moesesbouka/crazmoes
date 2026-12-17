@@ -135,7 +135,7 @@ export function getSubcategory(department: StorefrontDepartment | undefined, slu
 // One decision per item. Do not infer product type from marketing or compatibility text.
 const reviewed: Record<string,string> = {
   "14149": "home-essentials",
-  "16544": "other",
+  "16544": "appliances/kitchen-appliances",
   "16557": "electronics/cameras",
   "16706": "electronics/tvs",
   "16814": "appliances/fans",
@@ -166,7 +166,7 @@ home-improvement/cabinets:wall cabinet|base cabinet|medicine cab|shaker cabinet
 home-improvement:main breaker|circuit breaker|firebox|dryer vent|drop in grate|allergen filter|fire extinguishers?|cry[o]-tek|rough in|recirculation kit|water chiller|sinkology
 home-improvement/fixtures:flood bright|miracle led|halo hl6
 electronics/tvs:customizable bezel
-electronics/audio:salaman[d]er designs|bowers|mcintosh|subwoofers?|hi-fi|av receiver|home theater sound|soundbar|loudspeaker|martinlogan|sonance|denon|marantz|rotel
+electronics/audio:sub[ -]?woofer|tower speakers?|power amp|salaman[d]er designs|bowers|mcintosh|subwoofers?|hi-fi|av receiver|home theater sound|soundbar|loudspeaker|martinlogan|sonance|denon|marantz|rotel
 electronics/cameras:vertical grip
 electronics:interactive touch panel|universal remote|cam/plus|cartridge
 outdoor-seasonal:fire pit|pool hot tub|grill combo
@@ -178,7 +178,7 @@ home-essentials:organizer coffee|glass charger|cleaning solution|12oz|tr[a-z]+ l
 clothing:heated vest|boot size|adidas|ugg|dress w|tiffany & co|ear muff|card holder|glasses with microfiber
 tools-equipment:rubber roll|thimble|castable|stanchions|retractable belts
 gaming-arcade:poker chip
-pets:petlibro|neakasa|litter box|pet (?:dryer|feeder|fountain)|bird cage|dog crate|cat tree|cat water
+pets:petkit|petsafe|petlibro|neakasa|litter box|pet (?:dryer|feeder|fountain)|bird cage|dog crate|cat tree|cat water
 furniture/living-room:coffee tables?|accent chest|end tables?|side tables?|sofa table|console tables?|tv stands?
 furniture:table and chairs|room divider
 kids-toys:baby monitor|baby & home|infant optics|toy storage|jonti-craft
@@ -186,7 +186,7 @@ automotive:carplay|vehicle charger|westin|tow hitch|nerf bars?|trailer|supercros
 outdoor-seasonal:patio heater|sleeping bag|blackstone|ooni|barbecue|bbq|weber|meater|grill cover|grilling|hanging basket|watering|aquasav|arbor|colmet
 home-improvement:load center|circuit breaker|gfci|leviton|eken[a]? millwork|staircase|deck railing|deck post|fireplace|gibraltar|mailbox|balusters?|aluminum perforated|waterproofing|shampoo caddy|recessed|merv|air filters?|furnace|vent termination|southwire|drawer slide|gordon skylight|nuvo iron|closet organizer|wallvent|apec|rubber sheet|service entrance|reverse osmosis|aprilair[e]?|contractor select|pre-hung|prehung|insulating|kitchen island flush|kitchen taps
 health-beauty:hair dryer|makeup|hair styling|shaver|body wash|hair brush|hair straightener|hair curler|wet/dry electric
-appliances/kitchen-appliances:multicooker|kitchen system|espresso machine|food processor|air fryer|sous vide|convection range|juice fountain|juice extractor|sodastream|smartburner|centrifugal|food steamer|gas stove|wok ring
+appliances/kitchen-appliances:multicooker|warming tray|kitchen system|espresso machine|food processor|air fryer|sous vide|convection range|juice fountain|juice extractor|sodastream|smartburner|centrifugal|food steamer|gas stove|wok ring
 appliances:purifier|electric dryer|gas dryer|heat pump dryer|steam iron|stainforce
 appliances/vacuums:crosswave|onepwr
 electronics/audio:airpods?|rotel|xboom|sound system|streambar|polk|soundbase|acoustimass
