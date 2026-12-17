@@ -135,6 +135,10 @@ export function getSubcategory(department: StorefrontDepartment | undefined, slu
 // One decision per item. Do not infer product type from marketing or compatibility text.
 const reviewed: Record<string,string> = {
   "14149": "home-essentials",
+  "16772": "appliances/fans",
+  "17407": "tools-equipment",
+  "17382": "home-improvement/fixtures",
+  "17067": "health-beauty",
   "16544": "appliances/kitchen-appliances",
   "16557": "electronics/cameras",
   "16706": "electronics/tvs",
