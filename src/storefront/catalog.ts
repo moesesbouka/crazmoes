@@ -1,5 +1,5 @@
 import { marketplaceDb } from "@/lib/marketplace-client";
-import { keywordsForRoute } from "./taxonomy";
+import { classifyListing } from "./taxonomy";
 import type { CatalogFilters, CatalogPage, StorefrontListing } from "./types";
 
 const SELECT_FIELDS = "id,facebook_id,title,description,price,condition,images,category,listing_url,location,imported_at,updated_at,status";
@@ -13,16 +13,31 @@ function cleanSearchTerm(value: string) {
   return value.replace(/[,%()]/g, " ").replace(/\s+/g, " ").trim();
 }
 
-function keywordOrFilter(keywords: string[]) {
-  return keywords
-    .map(cleanSearchTerm)
-    .filter(Boolean)
-    .flatMap((keyword) => [
-      `title.ilike.%${keyword}%`,
-      `description.ilike.%${keyword}%`,
-      `category.ilike.%${keyword}%`,
-    ])
-    .join(",");
+// Filter on compact numeric keys before pagination, using the exact same code as the cards.
+async function departmentIndex() {
+  const rows = [];
+  let cursor = 0;
+  for (;;) {
+    const {data,error} = await marketplaceDb.from("public_listings").select("id,title,category").gt("id",cursor).order("id").limit(500);
+    if (error) throw error;
+    if (!data?.length) break;
+    for (const row of data) {
+      const {department, subcategory} = classifyListing(row);
+      rows.push({id:row.id, dept:department?.slug, sub:subcategory?.slug});
+    }
+    cursor = Number(data[data.length-1].id);
+    if (data.length < 500) break;
+  }
+  return rows;
+}
+let index: ReturnType<typeof departmentIndex> | undefined;
+let expires = 0;
+async function matchingIds(dept: string, sub?:string) {
+  if (!index || Date.now() > expires) {
+    expires = Date.now()+60000;
+    index = departmentIndex().catch(e=>{ index = undefined; throw e; });
+  }
+  return (await index).filter(x=>x.dept===dept && (!sub || x.sub===sub)).map(x=>x.id);
 }
 
 export async function fetchCatalogPage(filters: CatalogFilters = {}): Promise<CatalogPage> {
@@ -40,9 +55,10 @@ export async function fetchCatalogPage(filters: CatalogFilters = {}): Promise<Ca
     query = query.or(`title.ilike.%${q}%,description.ilike.%${q}%`);
   }
 
-  const taxonomyKeywords = keywordsForRoute(filters.department, filters.subcategory);
-  if (taxonomyKeywords.length > 0) {
-    query = query.or(keywordOrFilter(taxonomyKeywords));
+  if (filters.department) {
+    const ids = await matchingIds(filters.department,filters.subcategory);
+    if (!ids.length) return {items:[],total:0,page:1,pageSize,totalPages:1};
+    query = query.in("id",ids);
   }
 
   if (filters.condition) {
@@ -73,11 +89,11 @@ export async function fetchCatalogPage(filters: CatalogFilters = {}): Promise<Ca
       break;
   }
 
-  const { data, error, count } = await query.range(from, to);
+  const { data, error, count } = await query.order("id",{ascending:false}).range(from, to);
 
   if (error) throw error;
 
-  const items = (data ?? []) as StorefrontListing[];
+  const items = ((data ?? []) as StorefrontListing[]).map(cleanLocation);
   const total = count ?? items.length;
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
@@ -101,7 +117,11 @@ export async function fetchStorefrontListingByFacebookId(facebookId: string): Pr
     .maybeSingle();
 
   if (error) throw error;
-  return (data as StorefrontListing | null) ?? null;
+  return data ? cleanLocation(data as StorefrontListing) : null;
+}
+
+function cleanLocation(item: StorefrontListing) {
+  return /^https?:/i.test(item.location || "") ? {...item,location:"Buffalo, NY"} : item;
 }
 
 export function cleanImages(images: unknown): string[] {
